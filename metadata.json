@@ -1,0 +1,6 @@
+{
+  "name": "A Little New Year Surprise",
+  "description": "An interactive New Year surprise card with an opening envelope, lights-on reveal, swipe-to-cut celebration cake, wishing star, Polaroid memories, handwritten letter, and shareable personalized link.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

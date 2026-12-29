@@ -1,0 +1,341 @@
+@import "tailwindcss";
+
+:root {
+  --cream-canvas: #F6F2EA;
+  --butter-tint: #F8F4E8;
+  --ink-charcoal: #2B2420;
+  --ink-muted: #6E625B;
+  --rose-primary: #DF5A82;
+  --rose-deep: #C43E67;
+  --rose-soft: #F9D8E2;
+  --amber-glow: #E8A63C;
+  --amber-light: #F7CA6E;
+  --midnight: #161A2E;
+  --midnight-deep: #0E1120;
+  --paper-line: rgba(169, 146, 128, 0.24);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--cream-canvas);
+    color: var(--ink-charcoal);
+    font-family: 'Lora', Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior-y: none;
+  }
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-body {
+  font-family: 'Lora', Georgia, serif;
+}
+
+.font-hand {
+  font-family: 'Caveat', cursive;
+}
+
+/* Soft dotted cream stationery texture */
+.bg-stationery-dots {
+  background-color: #F6F2EA;
+  background-image:
+    radial-gradient(rgba(218, 175, 138, 0.28) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(223, 90, 130, 0.14) 1px, transparent 1px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+}
+
+/* Pastel vertical striped celebration wallpaper */
+.bg-party-stripes {
+  background-color: #FBF7EC;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #FBF7EC 0px,
+    #FBF7EC 38px,
+    #F3EBD6 38px,
+    #F3EBD6 76px
+  );
+}
+
+/* Midnight starry room canvas */
+.bg-midnight-room {
+  background: radial-gradient(circle at 50% 44%, #252A4A 0%, #161A2E 52%, #0C0F1D 100%);
+}
+
+/* Ruled notebook letter stationery */
+.bg-ruled-paper {
+  background-color: #FFFCF6;
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 33px,
+    var(--paper-line) 33px,
+    var(--paper-line) 34px
+  );
+  background-position: 0 22px;
+}
+
+/* Glossy rose-pink storybook button */
+.btn-rose {
+  background: linear-gradient(180deg, #ED7498 0%, #DF5A82 55%, #C8446C 100%);
+  color: #FFFFFF;
+  box-shadow:
+    0 10px 24px -6px rgba(200, 68, 108, 0.45),
+    0 3px 0 0 #A73256,
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), filter 180ms ease;
+}
+
+.btn-rose:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow:
+    0 14px 28px -6px rgba(200, 68, 108, 0.5),
+    0 4px 0 0 #A73256,
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+.btn-rose:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 4px 12px -4px rgba(200, 68, 108, 0.45),
+    0 1px 0 0 #A73256,
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+/* Glossy golden amber lantern button */
+.btn-amber {
+  background: linear-gradient(180deg, #FFE082 0%, #F4B942 58%, #DA9624 100%);
+  color: #2B2010;
+  box-shadow:
+    0 0 36px rgba(247, 202, 110, 0.42),
+    0 10px 26px -6px rgba(218, 150, 36, 0.55),
+    0 3px 0 0 #B37714,
+    inset 0 1px 2px rgba(255, 255, 255, 0.72);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), filter 180ms ease;
+}
+
+.btn-amber:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 48px rgba(247, 202, 110, 0.58),
+    0 14px 30px -6px rgba(218, 150, 36, 0.6),
+    0 4px 0 0 #B37714,
+    inset 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.btn-amber:active {
+  transform: translateY(2px);
+}
+
+/* Soft storybook secondary button */
+.btn-cream {
+  background: rgba(255, 252, 246, 0.92);
+  color: var(--ink-charcoal);
+  border: 1px solid rgba(110, 98, 91, 0.2);
+  box-shadow: 0 6px 16px -6px rgba(43, 36, 32, 0.12);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.btn-cream:hover {
+  background: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -8px rgba(43, 36, 32, 0.16);
+}
+
+.btn-cream:active {
+  transform: translateY(1px);
+}
+
+/* Keyframe animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--tw-rotate, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(var(--tw-rotate, 0deg));
+  }
+}
+
+@keyframes floatBalloon {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes candleFlicker {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1) rotate(-1.5deg);
+  }
+  25% {
+    transform: scaleY(1.09) scaleX(0.94) rotate(2deg);
+  }
+  50% {
+    transform: scaleY(0.94) scaleX(1.05) rotate(-1.5deg);
+  }
+  75% {
+    transform: scaleY(1.06) scaleX(0.96) rotate(1.2deg);
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0.72;
+    transform: translateY(0px) translateX(0px) scale(0.7);
+  }
+  50% {
+    opacity: 0.4;
+    transform: translateY(-28px) translateX(6px) scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) translateX(-4px) scale(1.8);
+  }
+}
+
+@keyframes sceneEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes shootingStar {
+  0% {
+    opacity: 0;
+    transform: translate(-180px, 90px) rotate(-24deg) scaleX(0.2);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-70px, 35px) rotate(-24deg) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(260px, -130px) rotate(-24deg) scaleX(0.4);
+  }
+}
+
+@keyframes guidePulse {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
+}
+
+@keyframes riseIn {
+  0% {
+    opacity: 0;
+    transform: translateY(36px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes lightsFlash {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  45% {
+    opacity: 0.95;
+    transform: scale(2.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.6);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.2s ease-in-out infinite;
+}
+
+.animate-float-balloon {
+  animation: floatBalloon 5.5s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 2.8s ease-in-out infinite;
+}
+
+.animate-candle-flicker {
+  animation: candleFlicker 0.9s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.animate-smoke-rise {
+  animation: smokeRise 1.6s ease-out forwards;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.animate-scene-enter {
+  animation: sceneEnter 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-shooting-star {
+  animation: shootingStar 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-guide-pulse {
+  animation: guidePulse 1.6s ease-in-out infinite;
+}
+
+.animate-rise-in {
+  animation: riseIn 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-lights-flash {
+  animation: lightsFlash 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Smooth reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-balloon,
+  .animate-twinkle,
+  .animate-candle-flicker,
+  .animate-guide-pulse {
+    animation: none;
+  }
+}
+
+/* Image blending for cream-background storybook illustrations */
+.storybook-blend {
+  mix-blend-mode: multiply;
+}
